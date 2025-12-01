@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Name and Age Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+    <div class="container">
+        <h1>Name and Age Calculator</h1>
+
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" placeholder="e.g., Jericho Diaz" required><br>
+
+        <label for="birthYear">Birth Year:</label>
+        <input type="number" id="birthYear" placeholder="e.g., 2001" required><br>
+
+        <button onclick="processInput()">Calculate Result</button>
+
+        <hr>
+
+        <h2>Result:</h2>
+        <p id="resultOutput">Enter your details and click the button.</p>
+    </div>
+
+    <script src="lab2.js"></script>
+</body>
+</html>

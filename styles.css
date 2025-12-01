@@ -1,0 +1,146 @@
+/* Custom Properties (CSS Variables) for easier theming */
+:root {
+    --primary-color: #4A90E2; /* A modern blue */
+    --secondary-color: #50E3C2; /* A vibrant teal */
+    --text-color: #333;
+    --light-text-color: #666;
+    --background-color: #F7F9FC;
+    --card-background: #FFFFFF;
+    --border-color: #E0E0E0;
+    --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.12);
+    --button-success: #6DD400; /* A fresh green for success */
+    --button-success-hover: #5BBF00;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Full viewport height */
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box; /* Include padding in element's total width/height */
+}
+
+.container {
+    background: var(--card-background);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-light);
+    width: 100%;
+    max-width: 450px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+h1 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--light-text-color);
+    font-size: 0.95em;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1em;
+    color: var(--text-color);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2); /* Soft focus ring */
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(45deg, var(--button-success), #80E65D); /* Gradient for the button */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: background 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 4px 10px rgba(109, 212, 0, 0.3); /* Button shadow */
+}
+
+button:hover {
+    background: linear-gradient(45deg, var(--button-success-hover), #70D14F);
+    transform: translateY(-2px); /* Slight lift on hover */
+    box-shadow: 0 6px 15px rgba(109, 212, 0, 0.4);
+}
+
+button:active {
+    transform: translateY(0); /* Press effect */
+    box-shadow: 0 2px 5px rgba(109, 212, 0, 0.3);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-color), transparent);
+    margin: 35px 0;
+}
+
+#resultOutput {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #EBF8FF; /* Lighter blue background */
+    border: 1px solid #BEE3F8; /* Light blue border */
+    border-radius: 10px;
+    font-size: 1.15em;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--text-color);
+    word-wrap: break-word; /* Ensure long names wrap */
+    animation: fadeIn 0.5s ease-out; /* Subtle fade-in for results */
+}
+
+/* Animation for result output */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 25px;
+        margin: 0 15px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    button {
+        padding: 12px;
+        font-size: 1em;
+    }
+}
